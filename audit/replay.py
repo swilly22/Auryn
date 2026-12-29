@@ -47,9 +47,14 @@ base_env = {
     "GITHUB_RUN_ATTEMPT": "1", "FETCH_RETRY_SECS": "0",
     "AURYN_EMBED": "0", "AURYN_AUTO_INSTALL": "0",
 }
+if cfg.get("inherit_path"):
+    base_env["PATH"] += ":" + os.environ.get("PATH", "")
 for k in ("PYTEST_ADDOPTS", "AURYN_FORKED_SAFE"):
     if k in cfg:
         base_env[k] = cfg[k]
+for k in ("UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR", "UV_PYTHON"):
+    if os.environ.get(k):
+        base_env[k] = os.environ[k]
 
 
 def git(*a, check=True):
@@ -90,6 +95,9 @@ for i in range(start, len(commits)):
         continue
     git("checkout", "-q", "-f", "--detach", C)
     git("clean", "-q", "-fdx", "-e", ".venv")
+    if cfg.get("pytest_addopts_auto"):
+        pp = open(f"{REPO}/pyproject.toml").read() if os.path.exists(f"{REPO}/pyproject.toml") else ""
+        base_env["PYTEST_ADDOPTS"] = "-q" if '"-v' in pp or "'-v" in pp else ""
     if cfg.get("pre_cmd"):
         subprocess.run(cfg["pre_cmd"], shell=True, cwd=REPO, check=True)
     if i > 0:
