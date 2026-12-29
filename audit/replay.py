@@ -47,6 +47,8 @@ base_env = {
     "GITHUB_RUN_ATTEMPT": "1", "FETCH_RETRY_SECS": "0",
     "AURYN_EMBED": "0", "AURYN_AUTO_INSTALL": "0",
 }
+if cfg.get("keep_home"):
+    base_env["HOME"] = os.environ["HOME"]
 if cfg.get("inherit_path"):
     base_env["PATH"] += ":" + os.environ.get("PATH", "")
 for k in ("PYTEST_ADDOPTS", "AURYN_FORKED_SAFE"):

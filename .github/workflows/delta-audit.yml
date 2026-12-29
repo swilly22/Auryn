@@ -33,7 +33,7 @@ jobs:
           json.dump({"dir":"$W/r","repo":"$W/target","commits":c,"action":"$W/action","venv":"$W/tool-venv",
                      "tvenv":"$W/target/.venv","auryn_bin":"$W/auryn-bin","github_repository":"FalkorDB/Auryn","graph":"auryn",
                      "run_all_above":90,"full_recording":"code","jobs":4,"full_every":5,"runners":"pytest",
-                     "keep_stores":False,"inherit_path":True,"pre_cmd":"uv sync --frozen --quiet",
+                     "keep_stores":False,"inherit_path":True,"keep_home":True,"pre_cmd":"uv sync --frozen --quiet",
                      "PYTEST_ADDOPTS":"--ignore=tests/ingestors/plsql/test_plsql_ingestor.py --ignore=tests/ingestors/sql/test_sql_live_engines.py --ignore=tests/ingestors/csharp/test_roslyn.py --deselect=tests/core/test_clone_into_cwd.py"},
                     open("$W/cfg.json","w"))
           PY
